@@ -1,0 +1,34 @@
+{% extends "business_sites/base.html" %}
+{% load static %}
+{% block title %}{{ site.title }}: {{ site.hero }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-in" data-picker="kitchen">
+    <div class="hero-copy"><h1>{{ site.hero }}</h1><p class="lead">{{ site.description }}</p></div>
+    <div class="house">
+      <svg viewBox="0 0 600 420" aria-hidden="true"><path d="M40 170L300 30l260 140" fill="none" stroke="#1d2d3a" stroke-width="10" stroke-linejoin="round"/><rect x="70" y="160" width="460" height="240" fill="#fff" stroke="#1d2d3a" stroke-width="8"/><path d="M300 160v240M70 280h460" stroke="#1d2d3a" stroke-width="6"/>
+        <rect x="100" y="320" width="120" height="16" fill="#c9d4dc"/><path d="M150 320v-30h22" fill="none" stroke="#1d2d3a" stroke-width="6"/>
+        <rect x="360" y="330" width="90" height="56" rx="20" fill="#c9d4dc"/><rect x="380" y="300" width="50" height="34" rx="6" fill="#c9d4dc"/>
+        <rect x="120" y="190" width="70" height="60" fill="#dfe8ee" stroke="#1d2d3a" stroke-width="4"/>
+        <rect x="430" y="180" width="60" height="96" fill="#c9d4dc" stroke="#1d2d3a" stroke-width="4"/><circle cx="478" cy="232" r="4" fill="#1d2d3a"/>
+        <rect x="330" y="200" width="70" height="8" fill="#1d2d3a"/><rect x="250" y="226" width="22" height="30" rx="3" fill="#fff" stroke="#1d2d3a" stroke-width="4"/></svg>
+      <button type="button" class="spot" style="left:27%;top:68%" data-pick="kitchen" aria-label="Oshxona: kran"><span>Oshxona</span></button>
+      <button type="button" class="spot" style="left:68%;top:72%" data-pick="bath" aria-label="Hammom: unitaz"><span>Hammom</span></button>
+      <button type="button" class="spot" style="left:43%;top:56%" data-pick="power" aria-label="Rozetka va elektr"><span>Rozetka</span></button>
+      <button type="button" class="spot" style="left:77%;top:50%" data-pick="door" aria-label="Eshik va qulf"><span>Eshik</span></button>
+      <button type="button" class="spot" style="left:61%;top:43%" data-pick="wall" aria-label="Devor: javon va karniz"><span>Devor</span></button>
+    </div>
+    <div class="ticket" data-panel="kitchen"><h2>Kran tomchilayapti yoki rakovina tiqildi</h2><p>Kran almashtirish 90 000 so‘m, tozalash 70 000 so‘mdan. Usta 1–3 soatda keladi.</p><a class="btn" href="{% url 'contact' %}?repair_type=Santexnika%3A+oshxona&amp;urgency=Bugun">Santexnik chaqirish</a></div>
+    <div class="ticket" data-panel="bath" hidden><h2>Unitaz oqyapti yoki suv to‘xtamayapti</h2><p>Bachok mexanizmini almashtirish 120 000 so‘m, unitaz o‘rnatish 250 000 so‘m.</p><a class="btn" href="{% url 'contact' %}?repair_type=Santexnika%3A+hammom&amp;urgency=Bugun">Santexnik chaqirish</a></div>
+    <div class="ticket" data-panel="power" hidden><h2>Rozetka ishlamayapti yoki avtomat tushyapti</h2><p>Avval avtomatni o‘chiring. Rozetka 60 000 so‘m, avtomat almashtirish 100 000 so‘m.</p><a class="btn" href="{% url 'contact' %}?repair_type=Elektr&amp;urgency=Bugun">Elektrchi chaqirish</a></div>
+    <div class="ticket" data-panel="door" hidden><h2>Qulf qotib qoldi yoki eshik yopilmayapti</h2><p>Qulf almashtirish 120 000 so‘m, eshikni sozlash 80 000 so‘m.</p><a class="btn" href="{% url 'contact' %}?repair_type=Eshik+va+qulf&amp;urgency=Ertaga">Usta chaqirish</a></div>
+    <div class="ticket" data-panel="wall" hidden><h2>Javon, televizor yoki karniz osish kerak</h2><p>Javon 80 000 so‘m, televizor kronshteyni 150 000 so‘m. Devor turini ayting.</p><a class="btn" href="{% url 'contact' %}?repair_type=Devorga+osish&amp;urgency=Shu+hafta">Usta chaqirish</a></div>
+  </div>
+</section>
+<section class="wrap block">
+  <div class="block-head"><h2>Ishlar va narxlar</h2><p>Ish haqi. Material alohida.</p></div>
+  {% include "business_sites/_items.html" %}
+</section>
+{% include "business_sites/_faq.html" %}
+{% include "business_sites/_visit.html" %}
+{% endblock %}

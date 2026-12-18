@@ -1,0 +1,21 @@
+/* Uy ta’mirlash ustalari: ustaxona chizmasi: kulrang-ko‘k fon, xavfsizlik to‘q sariq rangi, Barlow Semi Condensed, uy kesimi chizmasi va o‘lchov lentasi uslubidagi narxlar. */
+:root{--bg:#e6ecf0;--surface:#fff;--ink:#1d2d3a;--muted:#4b5d6b;--line:#c9d4dc;--tape:#ffd23f;--radius:4px;--btn-radius:4px;--display:"Barlow Semi Condensed","Arial Narrow",sans-serif;--body:"Barlow",system-ui,sans-serif}
+h1,h2,h3{font-weight:800;letter-spacing:-.01em}h1{font-size:clamp(2.8rem,6vw,5rem);line-height:.95}
+.top{border-bottom:4px solid var(--accent)}
+.hero{background:linear-gradient(#cfdae2 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,#cfdae2 1px,transparent 1px) 0 0/28px 28px,var(--bg)}
+.hero-in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-areas:"copy house" "ticket house";gap:24px 48px;padding-block:clamp(30px,5vw,70px);align-items:start}
+.hero-copy{grid-area:copy;display:grid;gap:18px}.house{grid-area:house;position:relative}.ticket{grid-area:ticket}
+.spot{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:3px solid #fff;background:var(--accent);box-shadow:0 0 0 0 #e85d1288;animation:ping 2s infinite;padding:0}
+.spot span{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);background:var(--ink);color:#fff;font:600 .85rem var(--body);padding:2px 8px;white-space:nowrap;border-radius:3px}
+.spot[aria-pressed=true]{background:var(--ink);animation:none;box-shadow:0 0 0 6px var(--tape)}
+@keyframes ping{70%{box-shadow:0 0 0 14px #e85d1200}}
+.ticket{background:var(--surface);border-top:8px solid var(--tape);padding:22px;display:grid;gap:10px;justify-items:start;box-shadow:6px 6px 0 var(--ink)}.ticket h2{font-size:1.5rem}
+.items{gap:0;background:var(--surface)}.group-title{font-size:1.5rem;background:var(--ink);color:#fff;padding:8px 18px;margin:0}.group+.group{margin-top:22px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) 110px 140px 150px;gap:6px 18px;align-items:center;padding:14px 18px;border-bottom:2px solid var(--bg)}
+.item-name{font:700 1.25rem var(--display)}.item-meta{color:var(--muted)}.item-price{font:800 1.3rem var(--display);text-align:right}
+.item-link{justify-self:end;background:var(--tape);color:var(--ink);padding:6px 12px;text-decoration:none;font-weight:600;border-radius:3px}
+.items{border-bottom:12px solid transparent;border-image:repeating-linear-gradient(90deg,var(--tape) 0 30px,var(--ink) 30px 32px) 12}
+.visit{background:var(--tape)}.visit a:not(.btn){color:var(--ink)}.foot{background:var(--ink)}
+.form{background:#fff;padding:clamp(20px,3vw,34px);box-shadow:6px 6px 0 var(--ink)}
+@media(max-width:900px){.hero-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "house" "ticket"}}
+@media(max-width:700px){.item{grid-template-columns:minmax(0,1fr) auto}.item-main{grid-column:1/-1}.item-price{text-align:left}.item-meta{grid-row:3}.item-link{grid-row:2;grid-column:2}.spot span{display:none}}
