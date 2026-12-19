@@ -1,5 +1,7 @@
 # Uy ta’mirlash ustalari
 
+[![Testlar](https://github.com/karimovarslon2009-cyber/django-home-repair/actions/workflows/tests.yml/badge.svg)](https://github.com/karimovarslon2009-cyber/django-home-repair/actions/workflows/tests.yml)
+
 *Elektr, santexnika va mayda ta’mir*
 
 Tayyor Django sayti: bosh sahifa, katalog, murojaat formasi va to‘liq admin panel. Barcha matn, narx, rasm va savol-javoblarni kod yozmasdan admin paneldan o‘zgartirish mumkin.
